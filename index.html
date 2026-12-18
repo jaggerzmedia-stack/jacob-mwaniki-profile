@@ -111,6 +111,8 @@
     .contact { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
     .contact h2 { margin-bottom: 10px; }
     .contact-email { margin: 0; color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; }
+    .contact-email a { color: inherit; text-underline-offset: .2em; }
+    .contact-email a:hover { color: var(--accent); }
     .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
     .action-button {
       min-height: 42px;
@@ -158,7 +160,7 @@
     <p class="location">Based in Nairobi, Kenya</p>
     <section class="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact</h2>
-      <p class="contact-email">jacob.mwaniki@example.com <span>(placeholder email)</span></p>
+      <p class="contact-email"><a href="mailto:mwanikijacobnjoroge@gmail.com">mwanikijacobnjoroge@gmail.com</a></p>
       <div class="contact-actions">
         <button class="action-button" id="copy-email" type="button">Copy email</button>
         <button class="action-button" id="save-contact" type="button">Save contact</button>
@@ -188,7 +190,10 @@
       document.querySelector('meta[name="theme-color"]').content = dark ? '#111827' : '#f3f6fb';
     }
 
-    setTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+    const initialTheme = savedTheme === 'dark' || savedTheme === 'light'
+      ? savedTheme
+      : (prefersDark ? 'dark' : 'light');
+    setTheme(initialTheme);
     toggle.addEventListener('click', () => {
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
       setTheme(next);
@@ -199,7 +204,7 @@
       }
     });
 
-    const email = 'jacob.mwaniki@example.com';
+    const email = 'mwanikijacobnjoroge@gmail.com';
     const status = document.getElementById('contact-status');
     async function copyEmail() {
       if (navigator.clipboard && window.isSecureContext) {
